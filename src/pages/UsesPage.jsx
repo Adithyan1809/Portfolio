@@ -68,7 +68,7 @@ export default function UsesPage() {
           <Wrench size={13} />
           <span>DEVELOPER SETUP • USES</span>
         </div>
-        <h1 className="static-main-title">Hardware, Tools &amp; Daily Stack</h1>
+        <h1 className="static-main-title">Tools I use.</h1>
         <p className="static-main-subtitle">
           A living breakdown of the hardware, development environment, AI frameworks, and productivity tools
           I rely on daily to engineer production systems.

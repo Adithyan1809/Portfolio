@@ -1,15 +1,13 @@
 import React from 'react';
 import CaseStudyLayout from '../components/CaseStudyLayout';
-import { CCTVScroll } from '../components/CCTVScroll';
 import PipelineInspector from '../components/PipelineInspector';
 import projectIrisImg from '../assets/project_iris_cctv.webp';
 
 const ProjectIrisPage = () => {
   return (
     <CaseStudyLayout
-      visualElement={
-        <CCTVScroll src={projectIrisImg} />
-      }
+      image={projectIrisImg}
+      imageAlt="Project IRIS multi-camera monitoring interface"
       title="Project IRIS"
       role="Technical Lead Intern"
       overview="Real-time surveillance and attendance system processing 90+ live camera feeds using async RTSP/ONVIF pipelines."
@@ -37,7 +35,6 @@ const ProjectIrisPage = () => {
         'Sub-second Vector Search (FAISS)',
         'Fault-tolerant Alert Mechanisms'
       ]}
-      links={{ github: '#' }}
     />
   );
 };

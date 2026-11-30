@@ -25,7 +25,7 @@ export default function NowPage() {
           <Clock size={13} />
           <span>NOW PAGE • UPDATED OCTOBER 2026</span>
         </div>
-        <h1 className="static-main-title">What I'm Doing Right Now</h1>
+        <h1 className="static-main-title">Now.</h1>
         <p className="static-main-subtitle">
           Inspired by Derek Sivers' <em>/now</em> movement. A live snapshot of what I'm currently building,
           researching, reading, and prioritizing in my life and work.

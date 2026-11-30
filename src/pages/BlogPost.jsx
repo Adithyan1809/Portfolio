@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft, Calendar, Clock, Share2, Check,
-  ChevronRight, Link as LinkIcon, BookOpen, Terminal, Sparkles
+  Link as LinkIcon, Terminal
 } from 'lucide-react';
 import { FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { getPostBySlug, getAllPosts } from '../content/blogLoader';
@@ -12,7 +12,6 @@ import './Blog.css';
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const [headings, setHeadings] = useState([]);
   const [activeHeading, setActiveHeading] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);

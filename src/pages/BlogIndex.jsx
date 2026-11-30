@@ -1,208 +1,54 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Rss, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Search, Calendar, Clock, ArrowRight, BookOpen, Rss, Layers, Lightbulb } from 'lucide-react';
 import { getAllPosts, getAllTags } from '../content/blogLoader';
-import './Blog.css';
+
+const posts = getAllPosts();
+const tags = getAllTags();
 
 export default function BlogIndex() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTag, setSelectedTag] = useState('All');
-  const [selectedFormat, setSelectedFormat] = useState('All');
+  const [query, setQuery] = useState('');
+  const [tag, setTag] = useState('');
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = posts.filter((post) => {
+    const postTags = post.tags ?? [];
+    const searchable = [post.title, post.excerpt, ...postTags].join(' ').toLowerCase();
+    return (!tag || postTags.includes(tag)) && terms.every((term) => searchable.includes(term));
+  });
 
-  const allPosts = useMemo(() => getAllPosts(), []);
-  const allTags = useMemo(() => getAllTags(), []);
-
-  useEffect(() => {
-    document.title = "Blog & Technical Deep Dives | Adithyan P.";
-    window.scrollTo(0, 0);
-  }, []);
-
-  // Filter posts based on format, search query, and selected tag
-  const filteredPosts = useMemo(() => {
-    return allPosts.filter((post) => {
-      const matchesFormat = selectedFormat === 'All' || post.type === selectedFormat;
-      const matchesTag = selectedTag === 'All' || (post.tags && post.tags.includes(selectedTag));
-      const query = searchQuery.toLowerCase().trim();
-
-      if (!query) return matchesFormat && matchesTag;
-
-      const inTitle = (post.title || '').toLowerCase().includes(query);
-      const inExcerpt = (post.excerpt || '').toLowerCase().includes(query);
-      const inTags = (post.tags || []).some((t) => t.toLowerCase().includes(query));
-
-      return matchesFormat && matchesTag && (inTitle || inExcerpt || inTags);
-    });
-  }, [allPosts, searchQuery, selectedTag, selectedFormat]);
-
-  const deepDivesCount = allPosts.filter((p) => p.type === 'Deep Dive').length;
-  const tilCount = allPosts.filter((p) => p.type === 'TIL').length;
+  useEffect(() => { document.title = 'Writing | Adithyan Prakash'; }, []);
 
   return (
-    <div className="blog-page-container">
-      {/* Background glow accents */}
-      <div className="blog-ambient-glow" aria-hidden="true" />
-
-      {/* Header Section */}
-      <header className="blog-header">
-        <div className="blog-header-top-row">
-          <div className="blog-category-badge mono-text">
-            <BookOpen size={13} />
-            <span>WRITING &amp; RESEARCH</span>
-          </div>
-
-          <a
-            href="/rss.xml"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="blog-rss-btn mono-text"
-            title="Subscribe via RSS feed"
-          >
-            <Rss size={13} />
-            <span>RSS Feed</span>
-          </a>
-        </div>
-
-        <h1 className="blog-main-title">Engineering Notes &amp; Deep Dives</h1>
-        <p className="blog-main-subtitle">
-          Real-world architecture breakdowns on production computer vision, distributed edge systems,
-          deterministic LLM pipelines, and high-throughput model serving.
-        </p>
-
-        {/* Format Switcher Tabs: All / Deep Dives / TILs */}
-        <div className="blog-format-tabs mono-text">
-          <button
-            type="button"
-            onClick={() => setSelectedFormat('All')}
-            className={`blog-format-tab ${selectedFormat === 'All' ? 'active' : ''}`}
-          >
-            <Layers size={13} />
-            <span>All Articles ({allPosts.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedFormat('Deep Dive')}
-            className={`blog-format-tab ${selectedFormat === 'Deep Dive' ? 'active' : ''}`}
-          >
-            <BookOpen size={13} />
-            <span>Deep Dives ({deepDivesCount})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedFormat('TIL')}
-            className={`blog-format-tab ${selectedFormat === 'TIL' ? 'active' : ''}`}
-          >
-            <Lightbulb size={13} />
-            <span>TIL &amp; Snippets ({tilCount})</span>
-          </button>
-        </div>
-
-        {/* Search and Tag Filters */}
-        <div className="blog-controls">
-          <div className="blog-search-box">
-            <Search size={16} className="blog-search-icon" />
-            <input
-              type="text"
-              placeholder="Search articles, keywords, or topics..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="blog-search-input"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="blog-search-clear"
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-            )}
-          </div>
-
-          {/* Tag filter pills */}
-          <div className="blog-tags-scroll">
-            <button
-              type="button"
-              onClick={() => setSelectedTag('All')}
-              className={`blog-tag-pill mono-text ${selectedTag === 'All' ? 'active' : ''}`}
-            >
-              All Topics
-            </button>
-            {allTags.map(({ name, count }) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => setSelectedTag(name)}
-                className={`blog-tag-pill mono-text ${selectedTag === name ? 'active' : ''}`}
-              >
-                {name} <span className="tag-count">({count})</span>
-              </button>
-            ))}
-          </div>
-        </div>
+    <div className="folio-width folio-journal">
+      <header className="folio-page-title">
+        <h1>Writing.</h1>
+        <p>Notes on computer vision in production, reliable LLM pipelines, and the problems I hit along the way.</p>
+        <a className="folio-text-link" href="/rss.xml"><Rss size={17} aria-hidden="true" /> RSS feed</a>
       </header>
-
-      {/* Post List */}
-      <section className="blog-posts-grid">
-        {filteredPosts.length === 0 ? (
-          <div className="blog-empty-state">
-            <p className="blog-empty-title">No articles found</p>
-            <p className="blog-empty-desc">
-              No write-ups match "{searchQuery}" with current filters. Try resetting.
-            </p>
-            <button
-              type="button"
-              onClick={() => { setSearchQuery(''); setSelectedTag('All'); setSelectedFormat('All'); }}
-              className="btn btn-secondary mono-text"
-              style={{ marginTop: '1rem' }}
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          filteredPosts.map((post) => (
-            <article key={post.slug} className="blog-post-card">
-              <Link to={`/blog/${post.slug}`} className="blog-card-link">
-                <div className="blog-card-meta mono-text">
-                  <span className={`blog-type-badge ${post.type === 'TIL' ? 'type-til' : 'type-deep'}`}>
-                    {post.type}
-                  </span>
-                  <span className="blog-card-dot">•</span>
-                  <span className="blog-card-date">
-                    <Calendar size={13} />
-                    {new Date(post.date).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
-                  <span className="blog-card-dot">•</span>
-                  <span className="blog-card-readtime">
-                    <Clock size={13} />
-                    {post.readTime}
-                  </span>
+      <div className="folio-journal-controls">
+        <label><Search size={18} aria-hidden="true" /><input type="search" placeholder="Search articles" aria-label="Search articles" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+        <select aria-label="Filter articles by topic" value={tag} onChange={(event) => setTag(event.target.value)}>
+          <option value="">All topics</option>
+          {tags.map(({ tag: name }) => <option key={name}>{name}</option>)}
+        </select>
+      </div>
+      <p className="folio-kicker folio-journal-count" role="status">{results.length} {results.length === 1 ? 'article' : 'articles'}</p>
+      {results.length ? (
+        <ul className="folio-journal-list">
+          {results.map((post) => (
+            <li key={post.slug}>
+              <Link to={`/blog/${post.slug}`}>
+                <div>
+                  <p className="folio-kicker">{post.type} · {post.readTime}</p>
+                  <h2>{post.title}</h2>
+                  <p>{post.excerpt}</p>
                 </div>
-
-                <h2 className="blog-card-title">{post.title}</h2>
-                <p className="blog-card-excerpt">{post.excerpt}</p>
-
-                <div className="blog-card-footer">
-                  <div className="blog-card-tags">
-                    {(post.tags || []).map((tag) => (
-                      <span key={tag} className="blog-card-tag mono-text">
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="blog-card-read-more mono-text">
-                    Read article <ArrowRight size={14} className="arrow-icon" />
-                  </span>
-                </div>
+                <ArrowUpRight size={25} aria-hidden="true" />
               </Link>
-            </article>
-          ))
-        )}
-      </section>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="folio-empty">No articles match those filters. Try another topic or search term.</p>}
     </div>
   );
 }

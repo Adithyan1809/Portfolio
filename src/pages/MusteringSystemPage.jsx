@@ -1,15 +1,13 @@
 import React from 'react';
 import CaseStudyLayout from '../components/CaseStudyLayout';
-import { ParallaxScanner } from '../components/ParallaxScanner';
 import PipelineInspector from '../components/PipelineInspector';
 import musteringImg from '../assets/mustering_system.webp';
 
 const MusteringSystemPage = () => {
   return (
     <CaseStudyLayout
-      visualElement={
-        <ParallaxScanner src={musteringImg} />
-      }
+      image={musteringImg}
+      imageAlt="Mustering system visualizing tracked people and scene activity"
       title="AI Mustering Event System"
       role="AI & Computer Vision Researcher"
       overview="Real-time personnel accountability system using an edge-cloud architecture. IEEE-submitted research project."
@@ -36,7 +34,6 @@ const MusteringSystemPage = () => {
         'Optimized Edge Inference',
         'Real-time Dashboard Analytics'
       ]}
-      links={{ github: '#' }}
     />
   );
 };

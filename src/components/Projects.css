@@ -37,7 +37,7 @@
   padding: 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 0.85rem;
-  background: var(--project-panel);
+  background: var(--paper-alt);
 }
 
 .repo-search {
@@ -57,7 +57,7 @@
 }
 
 .repo-search:focus-within { outline: 2px solid #27846f; outline-offset: 2px; }
-.project-index .repo-search input:focus-visible { outline: none; }
+.folio .repo-search input:focus-visible { outline: none; }
 
 .repo-search input,
 .repo-controls select {
@@ -94,7 +94,7 @@
   border: 1px solid var(--color-border-hover);
 }
 
-.repo-card a:hover { background: var(--project-panel); }
+.repo-card a:hover { background: var(--paper-alt); }
 
 .repo-card-top {
   display: flex;
@@ -109,7 +109,7 @@
 .repo-card-top svg { flex-shrink: 0; }
 .repo-card h3 { margin: 0.45rem 0 0; font-size: 1.13rem; line-height: 1.2; overflow-wrap: anywhere; }
 .repo-card p { margin: 0.45rem 0 0; color: var(--color-text-muted); font-size: 0.89rem; line-height: 1.5; }
-.repo-empty { padding: 2rem 1rem; text-align: center; background: var(--project-panel); border-radius: 0.65rem; }
+.repo-empty { padding: 2rem 1rem; text-align: center; background: var(--paper-alt); border-radius: 0.65rem; }
 .repo-empty p { margin: 0 0 0.6rem; }
 .repo-empty button { color: inherit; text-decoration: underline; min-height: 2.75rem; }
 

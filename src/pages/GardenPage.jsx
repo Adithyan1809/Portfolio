@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Sprout, Search, ArrowRight, Tag, BookOpen, Clock } from 'lucide-react';
-import { getAllPosts } from '../content/blogLoader';
+import { ArrowLeft, Sprout, Search, ArrowRight } from 'lucide-react';
 import './StaticPages.css';
 
 const GARDEN_NOTES = [
@@ -92,7 +91,7 @@ export default function GardenPage() {
           <Sprout size={13} />
           <span>DIGITAL GARDEN • LIVING NOTES</span>
         </div>
-        <h1 className="static-main-title">Engineering Mind Garden</h1>
+        <h1 className="static-main-title">Notebook.</h1>
         <p className="static-main-subtitle">
           Unlike polished articles, a digital garden is an open collection of evolving ideas, debugging breakthroughs,
           hardware observations, and architecture cheatsheets that grow over time.

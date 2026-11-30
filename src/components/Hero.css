@@ -1,172 +1,105 @@
-.hero {
-  background: var(--color-bg);
-  padding: clamp(2rem, 3vw, 3.25rem) 0;
-  border-bottom: 1px solid var(--color-border);
+.folio-hero {
+  color: #f2f4ea;
+  background: #17242a;
 }
-
-.hero .hero-container {
+.folio-hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: clamp(2rem, 7vw, 8rem);
-  max-width: 1270px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 5vw, 5.6rem);
 }
-
-.hero-content { min-width: 0; }
-
-.hero-availability {
+.folio-hero-role {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
-  margin-bottom: 1.35rem;
+  margin: 0 0 1.4rem;
+  font-weight: 620;
+  color: #bad0c4;
 }
-
-.hero-availability span {
-  width: 0.55rem;
-  height: 0.55rem;
+.folio-hero-role span {
+  height: 0.25rem;
+  width: 0.25rem;
   border-radius: 50%;
-  background: #378b73;
+  background: #e4c184;
 }
-
-.hero .hero-title {
-  color: var(--color-text);
-  font-size: clamp(4rem, 8vw, 7.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.085em;
+.folio-hero h1 {
+  max-width: 10ch;
   margin: 0;
+  font-size: clamp(3.85rem, 7.2vw, 7.75rem);
+  font-weight: 780;
+  letter-spacing: -0.074em;
+  line-height: 0.89;
+  text-wrap: balance;
 }
-
-.hero-role {
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.7vw, 2.5rem);
-  font-weight: 650;
-  letter-spacing: -0.045em;
-  margin: 1.25rem 0 0.5rem;
+.folio-hero h1 span { color: #e4c184; }
+.folio-hero-intro {
+  max-width: 36ch;
+  margin: 1.5rem 0 0;
+  color: #bcd0cc;
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  line-height: 1.62;
 }
-
-.hero-intro {
-  color: var(--color-text-muted);
-  max-width: 29rem;
-  font-size: clamp(1rem, 1.45vw, 1.16rem);
-  line-height: 1.55;
-  margin: 0;
+.folio-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.4rem;
+  margin-top: 1.7rem;
 }
-
-.hero-ctas,
-.hero-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-.hero-ctas { margin-top: 1.6rem; }
-.hero-contact { margin-top: 1.1rem; }
-
-.hero .hero-project-cta {
-  background: #16453d;
-  border-color: #16453d;
-  color: #f1fff6;
-}
-
-.hero .hero-project-cta:hover { background: #205a4d; }
-.hero a:focus-visible, .hero button:focus-visible { outline: 2px solid #27846f; outline-offset: 3px; }
-
-.hero-contact a,
-.hero-contact button {
-  min-height: 2.75rem;
-  min-width: 2.75rem;
+.folio-hero-contact {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 0.45rem;
+  gap: 0.35rem;
+  color: #f2f4ea;
+  font-weight: 650;
+  min-height: 2.75rem;
 }
-
-.hero-contact button { padding: 0.4rem 0.7rem; }
-.hero-contact :is(a, button):hover { background: var(--color-accent-dim); color: var(--color-text); }
-
-.hero-portrait {
+.folio-hero-contact:hover { color: #e4c184; }
+.folio-portrait {
   position: relative;
-  max-width: 410px;
-  width: 100%;
-  margin: 0 auto;
+  justify-self: end;
+  width: min(100%, 386px);
+  margin: 0;
 }
-
-.hero-portrait img {
-  display: block;
+.folio-portrait img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
+  display: block;
   object-fit: cover;
-  border-radius: 1rem;
-  box-shadow: 0 18px 48px -12px rgb(30 23 45 / 35%);
+  border-radius: 1.15rem;
+  box-shadow: 0 28px 80px -30px #030a0d;
 }
-
-[data-theme='dark'] .hero-portrait img {
-  box-shadow: 0 18px 48px -12px rgb(0 0 0 / 75%);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-portrait img {
-    filter: grayscale(1) contrast(1.1);
-  }
-
-  .hero-portrait:hover img {
-    filter: grayscale(0) contrast(1.05);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-portrait {
-    animation: hero-portrait-float 4s ease-in-out infinite alternate;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .hero-portrait img {
-      transition: filter 400ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-  }
-}
-
-@keyframes hero-portrait-float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
-}
-
-.hero-portrait-badge {
+.folio-portrait-tag {
   position: absolute;
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  width: max-content;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid var(--color-border);
+  padding: 0.45rem 0.75rem;
   border-radius: 999px;
-  background: var(--color-nav-bg);
-  color: var(--color-text);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 13%);
-  backdrop-filter: blur(12px);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
+  color: #17242a;
+  background: #edf1e9;
+  font-size: 0.78rem;
+  font-weight: 680;
+  box-shadow: 0 6px 18px #050b0d30;
 }
-
-.hero-portrait-location {
-  top: -0.6rem;
-  left: -0.75rem;
+.folio-portrait-location { top: -0.65rem; left: -0.5rem; }
+.folio-portrait-inference { right: -0.6rem; bottom: -0.5rem; background: #f0cd91; }
+@media (hover: hover) and (pointer: fine) {
+  .folio-portrait img { filter: grayscale(1); }
+  .folio-portrait:hover img { filter: grayscale(0); }
 }
-
-.hero-portrait-location svg { color: #16839a; }
-
-.hero-portrait-inference {
-  right: -0.75rem;
-  bottom: -0.6rem;
-  border-left: 3px solid #38a584;
+@media (prefers-reduced-motion: no-preference) {
+  .folio-portrait { animation: folio-float 4s ease-in-out infinite alternate; }
+  .folio-portrait img { transition: filter 400ms ease; }
 }
-
-.hero-portrait-inference svg { color: #238064; }
-
-@media (max-width: 768px) {
-  .hero .hero-container { grid-template-columns: minmax(0, 1fr); }
-  .hero-portrait { margin-inline: 0; }
+@keyframes folio-float {
+  to { transform: translateY(-8px); }
+}
+@media (max-width: 720px) {
+  .folio-hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 3.25rem 3.5rem; }
+  .folio-hero h1 { max-width: 11ch; font-size: clamp(3.5rem, 12vw, 6.1rem); }
+  .folio-portrait { justify-self: start; width: min(87%, 360px); }
 }

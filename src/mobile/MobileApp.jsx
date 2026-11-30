@@ -2,7 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import {
   Sun, Moon, X, Layers, Cpu, Briefcase, Mail,
-  Code2, FileText, Copy, Check, Menu, BookOpen,
+  FileText, Copy, Check, Menu, BookOpen,
   User, Clock, Wrench, Sprout, FlaskConical
 } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';

@@ -2,20 +2,13 @@ import React from 'react';
 import CaseStudyLayout from '../components/CaseStudyLayout';
 import ResumeArchitectureFlow from '../components/ResumeArchitectureFlow';
 import PipelineInspector from '../components/PipelineInspector';
-import { MacbookScroll } from '../components/MacbookScroll';
 import resumePilotImg from '../assets/resumepilot_ui.webp';
 
 const ResumePilotPage = () => {
   return (
     <CaseStudyLayout
-      visualElement={
-        <MacbookScroll 
-          src={resumePilotImg}
-          title=""
-          description=""
-          link=""
-        />
-      }
+      image={resumePilotImg}
+      imageAlt="ResumePilot dashboard showing a resume analysis"
       title="ResumePilot"
       role="Full Stack AI Engineer"
       overview="An advanced, AI-driven career intelligence platform that leverages a massive multi-stage language model pipeline to generate hyper-targeted, ATS-optimized resumes. Built to eliminate the generic output of standard LLMs, this system acts as a factual proxy between a candidate's history and an employer's job description."
@@ -41,7 +34,7 @@ const ResumePilotPage = () => {
         '40% Reduction in API Token Costs',
         '100% ATS Parser Success Rate'
       ]}
-      links={{ github: '#', demo: '#' }}
+      links={{ github: 'https://github.com/Adithyan1809/ResumePilot' }}
     />
   );
 };

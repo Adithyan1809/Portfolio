@@ -61,7 +61,7 @@ function renderMarkdown(markdownText) {
   });
 
   // Extract inline math $...$
-  text = text.replace(/(?<!\$)\$(?!\$)([^\$\n]+?)(?<!\$)\$(?!\$)/g, (match, formula) => {
+  text = text.replace(/(?<!\$)\$(?!\$)([^$\n]+?)(?<!\$)\$(?!\$)/g, (match, formula) => {
     try {
       const rendered = katex.renderToString(formula.trim(), { displayMode: false, throwOnError: false });
       mathTokens.push(rendered);
@@ -146,7 +146,7 @@ customMarked.use({
         cleanLang = rawLang.trim().toLowerCase();
       }
 
-      let highlighted = '';
+      let highlighted;
 
       // Clean, bulletproof line-by-line diff formatting (no Prism tag splitting leaks)
       if (cleanLang === 'diff') {

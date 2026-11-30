@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, FlaskConical, Activity, ShieldCheck, Eye, Sparkles } from 'lucide-react';
+import { ArrowLeft, FlaskConical, Activity, ShieldCheck } from 'lucide-react';
 import LatencyCalculator from '../components/blog/widgets/LatencyCalculator';
 import ConstrainedDecoderSimulator from '../components/blog/widgets/ConstrainedDecoderSimulator';
 import './StaticPages.css';
@@ -29,10 +29,9 @@ export default function LabPage() {
           <FlaskConical size={13} />
           <span>INTERACTIVE PLAYGROUND • AI LAB</span>
         </div>
-        <h1 className="static-main-title">Interactive AI &amp; Systems Lab</h1>
+        <h1 className="static-main-title">Lab.</h1>
         <p className="static-main-subtitle">
-          Hands-on client-side simulations and interactive models demonstrating edge computer vision,
-          hardware constraints, and deterministic LLM architectures.
+          Try two simulations for real-time video inference and grammar-constrained generation.
         </p>
 
         {/* Demo switcher tabs */}
@@ -40,18 +39,20 @@ export default function LabPage() {
           <button
             type="button"
             onClick={() => setActiveTab('latency')}
+            aria-pressed={activeTab === 'latency'}
             className={`lab-tab-btn ${activeTab === 'latency' ? 'active' : ''}`}
           >
             <Activity size={14} />
-            <span>01. Edge Vision Concurrency Simulator</span>
+            <span>Edge vision simulator</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('decoder')}
+            aria-pressed={activeTab === 'decoder'}
             className={`lab-tab-btn ${activeTab === 'decoder' ? 'active' : ''}`}
           >
             <ShieldCheck size={14} />
-            <span>02. Constrained Finite-State Decoder</span>
+            <span>Constrained decoder</span>
           </button>
         </div>
       </header>
@@ -63,8 +64,7 @@ export default function LabPage() {
             <div className="lab-demo-intro">
               <h2 className="lab-demo-title">RTSP Ingestion &amp; Hardware Load Simulator</h2>
               <p className="lab-demo-desc">
-                Evaluate how dynamic batching ($B=1 \dots 32$), NVDEC hardware decoding, and TensorRT FP16/INT8
-                quantization preserve sub-40ms P99 latency across up to 120 live RTSP camera feeds.
+                Compare how batch size, camera count, and model precision affect estimated end-to-end latency.
               </p>
             </div>
             <LatencyCalculator />
@@ -76,8 +76,7 @@ export default function LabPage() {
             <div className="lab-demo-intro">
               <h2 className="lab-demo-title">Grammar-Guided Token Masking Engine</h2>
               <p className="lab-demo-desc">
-                Step through model generation states to observe how invalid tokens have their logits dynamically
-                masked to $-\infty$, preventing conversational hallucinations and JSON syntax errors.
+                Step through generation to see which tokens a grammar permits at each stage of a JSON response.
               </p>
             </div>
             <ConstrainedDecoderSimulator />

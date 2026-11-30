@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Terminal, ShieldCheck, Play, RotateCcw, Lock } from 'lucide-react';
+import { ShieldCheck, Play, RotateCcw, Lock } from 'lucide-react';
 
 const STEPS = [
   {
