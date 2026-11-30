@@ -29,7 +29,7 @@ export default function BlogIndex() {
         <label><Search size={18} aria-hidden="true" /><input type="search" placeholder="Search articles" aria-label="Search articles" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
         <select aria-label="Filter articles by topic" value={tag} onChange={(event) => setTag(event.target.value)}>
           <option value="">All topics</option>
-          {tags.map(({ tag: name }) => <option key={name}>{name}</option>)}
+          {tags.map(({ name }) => <option key={name} value={name}>{name}</option>)}
         </select>
       </div>
       <p className="folio-kicker folio-journal-count" role="status">{results.length} {results.length === 1 ? 'article' : 'articles'}</p>
