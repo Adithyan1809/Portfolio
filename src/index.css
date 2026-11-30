@@ -112,6 +112,10 @@ a, button, [role="button"], input, textarea, select, label {
   position: relative;
 }
 
+.desktop-main {
+  padding-top: calc(var(--nav-height) + 1.25rem);
+}
+
 ::selection {
   background-color: var(--color-text);
   color: var(--color-bg);

@@ -1,41 +1,67 @@
-import React from 'react';
+import { useState } from 'react';
+import { ArrowUpRight, GitFork, Search } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
+import { filterRepositories, githubRepositoriesUrl, repositories, repositoryCategories } from '../content/repositories';
 import './Projects.css';
 
-const Projects = () => {
-  return (
-    <section id="projects" className="section-padding">
-      <div className="container">
-        <h2 className="uppercase text-center" style={{marginBottom: '4rem'}}>Projects & Research</h2>
-        
-        <div className="brutalist-grid project-list">
-          <div className="project-card border-right border-bottom">
-            <div className="project-header">
-              <h3>ResumePilot</h3>
-              <span className="mono-text">2025 – 2026</span>
-            </div>
-            <p className="mono-text" style={{fontWeight: 'bold', marginBottom: '1rem'}}>AI Career Intelligence Platform</p>
-            <p className="mono-text" style={{marginBottom: '1.5rem'}}>Next.js · FastAPI · PostgreSQL · Groq AI · spaCy · Docker · GitHub Actions · <a href="#" style={{textDecoration:'underline'}}>GitHub</a></p>
-            <ul>
-              <li>Built a full-stack AI resume tailoring platform with 75+ engine AI pipeline for JD extraction, semantic gap analysis, ATS optimisation, resume tailoring, and hallucination-safe content generation.</li>
-              <li>Zero-hallucination guarantee prevents fabricated tech/projects in output; features Interview Simulator, Career Intelligence dashboards, and Personal Branding Engine; deployed via Docker Compose with CI/CD</li>
-            </ul>
-          </div>
+export default function Projects() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('');
+  const visible = filterRepositories(query, category);
 
-          <div className="project-card border-bottom">
-            <div className="project-header">
-              <h3>AI-Based Mustering Event System</h3>
-              <span className="mono-text">2025 – 2026</span>
-            </div>
-            <p className="mono-text" style={{fontWeight: 'bold', marginBottom: '1rem'}}>Research Prototype & IEEE Publication</p>
-            <p className="mono-text" style={{marginBottom: '1.5rem'}}>YOLOv8 · FaceNet512 · MTCNN · Deep SORT · Python</p>
-            <ul>
-              <li>Co-authored IEEE-submitted paper on intelligent emergency personnel accountability using YOLOv8 (44.9% mAP, 60 FPS) + FaceNet512 (97.4% accuracy) + Deep SORT; designed three-layer edge-cloud architecture with sub-500ms latency.</li>
-              <li>Benchmarked YOLOv8 vs Faster R-CNN and Mask R-CNN; Softmax-based evacuation routing and multi-camera identity fusion with ±30s temporal filtering.</li>
-            </ul>
-          </div>
+  function resetFilters() {
+    setQuery('');
+    setCategory('');
+  }
+
+  return (
+    <section id="repositories" className="repo-directory" aria-labelledby="repository-heading">
+      <div className="repo-directory-header">
+        <div>
+          <h2 id="repository-heading">GitHub repositories</h2>
+          <p>Browse the code behind the projects, along with experiments and learning notes.</p>
         </div>
+        <a href={githubRepositoriesUrl} target="_blank" rel="noreferrer">
+          <FaGithub aria-hidden="true" /> GitHub profile <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
       </div>
+
+      <div className="repo-controls">
+        <label className="repo-search">
+          <Search size={19} aria-hidden="true" />
+          <input type="search" aria-label="Search repositories" placeholder="Search repositories" value={query} onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        <select aria-label="Repository category" value={category} onChange={(event) => setCategory(event.target.value)}>
+          <option value="">All categories</option>
+          {repositoryCategories.map((item) => <option key={item}>{item}</option>)}
+        </select>
+      </div>
+
+      <p className="repo-count" role="status">
+        {visible.length === repositories.length ? `${repositories.length} public repositories` : `${visible.length} of ${repositories.length} repositories`}
+      </p>
+
+      {visible.length > 0 ? (
+        <ul className="repo-grid">
+          {visible.map((repository) => (
+            <li key={repository.name} className="repo-card">
+              <a href={repository.url} target="_blank" rel="noreferrer">
+                <div className="repo-card-top">
+                  <span><GitFork size={14} aria-hidden="true" /> {repository.category}</span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </div>
+                <h3>{repository.name}</h3>
+                {repository.description && <p>{repository.description}</p>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="repo-empty">
+          <p>No repositories match your search.</p>
+          <button type="button" onClick={resetFilters}>Clear filters</button>
+        </div>
+      )}
     </section>
   );
-};
-export default Projects;
+}

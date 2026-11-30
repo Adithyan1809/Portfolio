@@ -8,6 +8,7 @@ import './Navbar.css';
 const Navbar = () => {
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isProjects = location.pathname.startsWith('/projects');
   const [activeSection, setActiveSection] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -29,11 +30,10 @@ const Navbar = () => {
 
       if (isHome) {
         const sectionIds = ['contact', 'experience', 'skills', 'projects', 'about'];
-        const scrollPos = window.scrollY + 220;
         let found = '';
         for (const id of sectionIds) {
           const el = document.getElementById(id);
-          if (el && el.offsetTop <= scrollPos) {
+          if (el && el.getBoundingClientRect().top <= 220) {
             found = id;
             break;
           }
@@ -126,7 +126,7 @@ const Navbar = () => {
         </div>
         <div className="nav-links mono-text">
           <MagneticButton><a href="/#about" className={isHome && activeSection === 'about' ? 'active' : ''} onMouseEnter={playHover} onClick={(e) => handleLinkClick(e, 'about')}>About</a></MagneticButton>
-          <MagneticButton><a href="/#projects" className={isHome && activeSection === 'projects' ? 'active' : ''} onMouseEnter={playHover} onClick={(e) => handleLinkClick(e, 'projects')}>Projects</a></MagneticButton>
+          <MagneticButton><Link to="/projects" className={isProjects || (isHome && activeSection === 'projects') ? 'active' : ''} aria-current={location.pathname === '/projects' ? 'page' : undefined} onMouseEnter={playHover} onClick={playClick}>Projects</Link></MagneticButton>
           <MagneticButton><a href="/#skills" className={isHome && activeSection === 'skills' ? 'active' : ''} onMouseEnter={playHover} onClick={(e) => handleLinkClick(e, 'skills')}>Skills</a></MagneticButton>
           <MagneticButton><a href="/#experience" className={isHome && activeSection === 'experience' ? 'active' : ''} onMouseEnter={playHover} onClick={(e) => handleLinkClick(e, 'experience')}>Experience</a></MagneticButton>
           <MagneticButton><Link to="/blog" className={location.pathname.startsWith('/blog') ? 'active' : ''} onMouseEnter={playHover} onClick={playClick}>Blog</Link></MagneticButton>
@@ -181,7 +181,7 @@ const Navbar = () => {
       {isMenuOpen && (
         <div className="mobile-dropdown mono-text">
           <a href="/#about" onClick={(e) => handleLinkClick(e, 'about', true)}>About</a>
-          <a href="/#projects" onClick={(e) => handleLinkClick(e, 'projects', true)}>Projects</a>
+          <Link to="/projects" onClick={() => setIsMenuOpen(false)}>Projects</Link>
           <a href="/#skills" onClick={(e) => handleLinkClick(e, 'skills', true)}>Skills</a>
           <a href="/#experience" onClick={(e) => handleLinkClick(e, 'experience', true)}>Experience</a>
           <Link to="/blog" onClick={() => setIsMenuOpen(false)}>Blog</Link>

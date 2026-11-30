@@ -5,7 +5,6 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import ScrollReveal from './components/ScrollReveal';
 import CommandPalette from './components/CommandPalette';
-import LiveDashboard from './components/LiveDashboard';
 import PageTransitionWrapper from './components/PageTransitionWrapper';
 import ScrollToTop from './components/ScrollToTop';
 import Footer from './components/Footer';
@@ -81,8 +80,7 @@ export default function DesktopApp() {
           <ScrollProgress />
           <CommandPalette />
           <Navbar />
-          <LiveDashboard />
-          <main>
+          <main className="desktop-main">
             <AnimatedRoutes />
           </main>
           <ScrollReveal>

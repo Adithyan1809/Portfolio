@@ -10,11 +10,13 @@ import Contact from '../components/Contact';
 import ScrollReveal from '../components/ScrollReveal';
 import Marquee from '../components/Marquee';
 import StatsRow from '../components/StatsRow';
+import LiveDashboard from '../components/LiveDashboard';
 
 const Home = () => {
   return (
     <div className="home-container">
       <Hero />
+      <LiveDashboard />
       <Marquee />
       <StatsRow />
       <ScrollReveal><About /></ScrollReveal>

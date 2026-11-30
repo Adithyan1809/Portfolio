@@ -91,11 +91,21 @@ const CASE_STUDIES = {
 
 export default function MobileCaseStudy() {
   const { id } = useParams();
-  const study = CASE_STUDIES[id] || CASE_STUDIES['resumepilot'];
+  const slug = id === 'iris' ? 'project-iris' : id;
+  const study = Object.hasOwn(CASE_STUDIES, slug) ? CASE_STUDIES[slug] : null;
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+
+  if (!study) {
+    return (
+      <div className="mobile-case-study mobile-container">
+        <h1 className="mobile-title">Project not found</h1>
+        <Link to="/projects" className="mobile-cs-back"><ArrowLeft size={16} /> All projects</Link>
+      </div>
+    );
+  }
 
   return (
     <div className="mobile-case-study mobile-container">

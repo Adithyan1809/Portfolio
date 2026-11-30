@@ -250,11 +250,10 @@ const FeaturedProjects = () => {
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div className="section-header-row">
           <div>
-            <span className="section-eyebrow mono-text">CORE SYSTEMS &amp; RESEARCH</span>
-            <ChromaText as="h2" className="section-title">What I've Actually Shipped</ChromaText>
+            <ChromaText as="h2" className="section-title">Selected projects</ChromaText>
           </div>
           <p className="section-subtitle">
-            Production ML systems, edge vision pipelines, and distributed architectures built for real-world reliability — not portfolios.
+            Production ML systems, edge vision pipelines, and distributed architectures.
           </p>
         </div>
         <div className="projects-grid">
@@ -286,6 +285,9 @@ const FeaturedProjects = () => {
             ))}
           </div>
         </div>
+        <Link className="btn btn-secondary project-directory-link" to="/projects" onClick={playClick}>
+          View all projects <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

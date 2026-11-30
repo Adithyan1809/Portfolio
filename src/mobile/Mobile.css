@@ -360,8 +360,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at center,
-    rgba(99, 102, 241, 0.12) 0%,
-    rgba(139, 92, 246, 0.06) 40%,
+    rgba(55, 139, 115, 0.16) 0%,
+    rgba(55, 139, 115, 0.06) 40%,
     transparent 70%
   );
   pointer-events: none;
@@ -385,11 +385,10 @@
   position: relative;
   width: 82px;
   height: 82px;
-  border-radius: 50%;
+  border-radius: 0.85rem;
   overflow: hidden;
-  border: 2px solid #6366f1;
+  border: 2px solid #378b73;
   flex-shrink: 0;
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
 }
 
 .mobile-hero-img {
@@ -404,24 +403,18 @@
   gap: 0.2rem;
 }
 
-/* Gradient hero name — background-clip:text is static, no animation, GPU safe */
 .mobile-hero-name {
-  font-size: 1.45rem;
+  font-size: clamp(1.55rem, 6vw, 2.3rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  background: linear-gradient(100deg, var(--color-text) 0%, #6366f1 60%, #8b5cf6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  /* Fallback */
+  letter-spacing: -0.05em;
+  line-height: 1.05;
   color: var(--color-text);
 }
 
 .mobile-hero-role {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #6366f1;
+  color: var(--color-text);
 }
 
 /* Recruiter target availability badge */
@@ -432,7 +425,7 @@
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 700;
-  color: #10b981;
+  color: var(--color-text-muted);
   background: rgba(16, 185, 129, 0.08);
   border: 1px solid rgba(16, 185, 129, 0.25);
   padding: 0.2rem 0.5rem;
@@ -462,6 +455,19 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+}
+
+.mobile-explore-projects.mobile-btn-primary {
+  background: #16453d;
+  box-shadow: none;
+}
+
+.mobile-directory-link { margin-top: 1rem; }
+
+.mobile-hero :is(a, button):focus-visible,
+.mobile-directory-link:focus-visible {
+  outline: 2px solid #27846f;
+  outline-offset: 3px;
 }
 
 /* ─── Buttons ─── */

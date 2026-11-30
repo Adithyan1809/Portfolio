@@ -243,6 +243,8 @@
   }
 }
 
+.project-directory-link { margin-top: 1.5rem; }
+
 /* ─── Amber status tag (Demand Forecasting) ─── */
 .status-tag-amber {
   color: #f59e0b;

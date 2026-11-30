@@ -57,14 +57,14 @@ const LiveDashboard = () => {
           <div className="telemetry-metric">
             <Cpu size={14} className="metric-icon-cpu" />
             <div className="metric-info">
-              <span className="metric-label mono-text">CPU LOAD</span>
+              <span className="metric-label mono-text">SIMULATED CPU LOAD</span>
               <span className="metric-value mono-text">{cpu}%</span>
             </div>
           </div>
           <div className="telemetry-metric">
             <Activity size={14} className="metric-icon-latency" />
             <div className="metric-info">
-              <span className="metric-label mono-text">EDGE LATENCY</span>
+              <span className="metric-label mono-text">SIMULATED EDGE LATENCY</span>
               <span className="metric-value mono-text">{latency}ms</span>
             </div>
           </div>

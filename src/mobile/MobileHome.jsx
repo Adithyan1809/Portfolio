@@ -122,7 +122,7 @@ export default function MobileHome() {
             <span className="mobile-hero-role">AI &amp; ML Engineer</span>
             <div className="mobile-recruiter-pill">
               <span className="mobile-status-dot" style={{ width: 6, height: 6 }} />
-              <span>Seeking AI/ML &amp; SWE Roles · Full-Time / Internships</span>
+              <span>Open to AI/ML &amp; SWE roles</span>
             </div>
             <span className="mobile-hero-loc">
               <MapPin size={13} /> Bengaluru, India
@@ -131,26 +131,31 @@ export default function MobileHome() {
         </div>
 
         <p className="mobile-hero-bio">
-          Building AI systems that run in the real world — <strong>90+ camera streams</strong> in production, sub-50ms inference, zero hallucinations.
+          I build AI systems for production, from real-time computer vision and edge inference to LLM applications.
         </p>
 
         <div className="mobile-hero-ctas">
-          <a 
-            href="https://drive.google.com/file/d/1Ae3BQqbOK4oB60SYEHfBo5MVp6R4kEnX/view?usp=sharing" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="mobile-btn mobile-btn-primary"
-          >
-            <FileText size={16} /> View Resume (PDF)
-          </a>
+          <Link to="/projects" className="mobile-btn mobile-btn-primary mobile-explore-projects">
+            Explore Projects <ArrowRight size={16} aria-hidden="true" />
+          </Link>
 
-          <button 
-            type="button" 
-            onClick={() => scrollToSection('contact')} 
-            className="mobile-btn mobile-btn-secondary"
-          >
-            Get in Touch <ArrowRight size={16} />
-          </button>
+          <div className="mobile-btn-row">
+            <a
+              href="https://drive.google.com/file/d/1Ae3BQqbOK4oB60SYEHfBo5MVp6R4kEnX/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-btn mobile-btn-secondary"
+            >
+              <FileText size={16} /> Resume
+            </a>
+            <button
+              type="button"
+              onClick={() => scrollToSection('contact')}
+              className="mobile-btn mobile-btn-secondary"
+            >
+              Get in Touch <ArrowRight size={16} />
+            </button>
+          </div>
 
           <div className="mobile-btn-row">
             <button 
@@ -237,9 +242,8 @@ export default function MobileHome() {
       {/* ─── Featured Projects ─── */}
       <section id="projects" className="mobile-section mobile-container">
         <div className="mobile-section-header">
-          <span className="mobile-eyebrow">PRODUCTION WORK</span>
-          <h2 className="mobile-title">Featured Projects</h2>
-          <p className="mobile-desc">Real-world AI systems built for scale, speed, and reliability.</p>
+          <h2 className="mobile-title">Selected projects</h2>
+          <p className="mobile-desc">Production ML systems, edge vision pipelines, and distributed architectures.</p>
         </div>
 
         <div className="mobile-projects-list">
@@ -329,6 +333,9 @@ export default function MobileHome() {
             </div>
           </div>
         </div>
+        <Link to="/projects" className="mobile-btn mobile-btn-secondary mobile-directory-link">
+          View all projects <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
 
       {/* ─── Technical Skills ─── */}
