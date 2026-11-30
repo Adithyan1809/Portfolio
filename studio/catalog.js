@@ -1,0 +1,67 @@
+const caseStudies = [
+  {
+    name: 'VisageAI',
+    field: 'Computer vision',
+    description: 'An attendance and identity-verification system built for CPU-only hardware. It tracks faces across frames and selects a useful frame before looking up an embedding in PostgreSQL.',
+    repository: 'VisageAI',
+    pipeline: ['Camera frames', 'Face detection and tracking', 'Identity lookup'],
+  },
+  {
+    name: 'ResearchPilot',
+    field: 'Information retrieval',
+    description: 'A conversational research tool for working through academic papers. It keeps section context intact during indexing, then combines retrieval and reranking before streaming an answer.',
+    repository: 'ResearchPilot',
+    pipeline: ['Academic papers', 'Hybrid search and reranking', 'Streamed answers'],
+  },
+  {
+    name: 'Zomato Data Pipeline',
+    field: 'Data engineering',
+    description: 'A batch pipeline for food-delivery data. Raw records move from Amazon S3 to Snowflake and are transformed with dbt into tables suitable for dashboards and review analysis.',
+    repository: 'zomato-ai-data-engineering-project',
+    pipeline: ['Orders and reviews', 'S3, Snowflake and dbt', 'Analytics tables'],
+  },
+  {
+    name: 'ResumePilot',
+    field: 'Applied AI',
+    description: 'A resume-tailoring workflow that compares a candidate’s existing experience with a job description. The system checks generated suggestions against the evidence supplied by the candidate.',
+    repository: 'ResumePilot',
+    pipeline: ['Candidate and role evidence', 'Match and validate', 'Tailored draft'],
+  },
+];
+
+// Public repositories listed by GitHub for Adithyan1809 at the time of the rebuild.
+const repositoryNames = [
+  "Adi-Experience",
+  "Adithyan1809",
+  "Adithyan1809.github.io",
+  "AI-Driven-Fire-Evacuation-Digital-Twin",
+  "AI-Job-Application-Assistant",
+  "biolink",
+  "Calculator",
+  "customer-lifetime-value-churn-segmentation",
+  "Demand-Forecasting",
+  "introduction-to-github",
+  "IronLock",
+  "Java-PBL-Project",
+  "Landing-Page",
+  "learn_android_development_using_examples",
+  "learn_C_using_examples",
+  "ml-house-classification",
+  "NEXORA",
+  "NexusAI",
+  "Portfolio",
+  "Portfolio-Using-JS",
+  "ResearchMind-AI",
+  "ResearchPilot",
+  "ResumePilot",
+  "Roadmap_for_android_developement",
+  "skills-introduction-to-github",
+  "Smart-Expense-System",
+  "StreamSense",
+  "StudyTracker",
+  "Tripsy",
+  "VisageAI",
+  "zomato-ai-data-engineering-project",
+];
+
+globalThis.portfolioCatalog = { caseStudies, repositoryNames };
