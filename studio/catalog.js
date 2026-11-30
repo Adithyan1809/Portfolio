@@ -1,31 +1,45 @@
+const flagship = {
+  name: 'Computer vision at scale',
+  field: 'SMAP Technologies · Technical Lead Intern',
+  description: 'The system needed to ingest video from over 90 concurrent camera streams, pass frames through a recognition pipeline, and keep identity lookup fast enough for a live workflow.',
+  pipeline: ['RTSP / ONVIF streams', 'Async ingestion and embeddings', 'FAISS identity lookup'],
+  notes: [
+    ['My role', 'I led an 11-engineer team and worked across camera ingestion, vector retrieval, and backend integration.'],
+    ['Engineering choice', 'I used asynchronous video ingestion so slow feeds could be handled independently. Face embeddings went to an in-memory FAISS index for low-latency similarity search.'],
+    ['Result', 'The pipeline processed 90+ live camera feeds. Identity retrieval was under 4 ms in the reported benchmark.'],
+  ],
+};
+
 const caseStudies = [
   {
     name: 'VisageAI',
     field: 'Computer vision',
+    art: 'vision',
+    summary: 'Face recognition designed for CPU-only hardware.',
     description: 'An attendance and identity-verification system built for CPU-only hardware. It tracks faces across frames and selects a useful frame before looking up an embedding in PostgreSQL.',
     repository: 'VisageAI',
     pipeline: ['Camera frames', 'Face detection and tracking', 'Identity lookup'],
+    notes: [['Engineering choice', 'Track identities across frames and select a useful frame before generating an embedding. PostgreSQL with pgvector handles similarity lookup.']],
   },
   {
     name: 'ResearchPilot',
     field: 'Information retrieval',
+    art: 'research',
+    summary: 'Search and question-answering across academic papers.',
     description: 'A conversational research tool for working through academic papers. It keeps section context intact during indexing, then combines retrieval and reranking before streaming an answer.',
     repository: 'ResearchPilot',
     pipeline: ['Academic papers', 'Hybrid search and reranking', 'Streamed answers'],
+    notes: [['Engineering choice', 'Preserve section boundaries when indexing papers, then rerank retrieved passages before passing them to the model.']],
   },
   {
     name: 'Zomato Data Pipeline',
     field: 'Data engineering',
+    art: 'data',
+    summary: 'From food-delivery records to analytics-ready tables.',
     description: 'A batch pipeline for food-delivery data. Raw records move from Amazon S3 to Snowflake and are transformed with dbt into tables suitable for dashboards and review analysis.',
     repository: 'zomato-ai-data-engineering-project',
     pipeline: ['Orders and reviews', 'S3, Snowflake and dbt', 'Analytics tables'],
-  },
-  {
-    name: 'ResumePilot',
-    field: 'Applied AI',
-    description: 'A resume-tailoring workflow that compares a candidate’s existing experience with a job description. The system checks generated suggestions against the evidence supplied by the candidate.',
-    repository: 'ResumePilot',
-    pipeline: ['Candidate and role evidence', 'Match and validate', 'Tailored draft'],
+    notes: [['Engineering choice', 'Separate raw ingestion, staging, and analytics models so downstream analysis can use consistent, cleaned tables.']],
   },
 ];
 
@@ -64,4 +78,4 @@ const repositoryNames = [
   "zomato-ai-data-engineering-project",
 ];
 
-globalThis.portfolioCatalog = { caseStudies, repositoryNames };
+globalThis.portfolioCatalog = { flagship, caseStudies, repositoryNames };

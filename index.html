@@ -3,109 +3,120 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faf8ef">
-    <meta name="description" content="Adithyan Prakash builds computer vision, applied AI, and data systems. Explore his projects and public repositories.">
-    <meta property="og:title" content="Adithyan Prakash | From signal to system">
-    <meta property="og:description" content="Computer vision, applied AI, and data systems by Adithyan Prakash.">
+    <meta name="theme-color" content="#15141d">
+    <meta name="description" content="Adithyan Prakash builds computer vision, applied AI, and data systems. Explore his work and open-source projects.">
+    <meta property="og:title" content="Adithyan Prakash | AI &amp; ML Engineering">
+    <meta property="og:description" content="Selected engineering work in real-time computer vision, retrieval, and data systems.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://adithyanp.me/studio/optical-bench.webp">
-    <title>Adithyan Prakash | From signal to system</title>
+    <meta property="og:image" content="https://adithyanp.me/studio/vision-floor.webp">
+    <title>Adithyan Prakash | AI &amp; ML Engineering</title>
     <link rel="icon" href="./studio/mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400..800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
     <link rel="stylesheet" href="./studio/site.css">
     <script src="./studio/catalog.js" defer></script>
     <script src="./studio/site.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="header" id="top">
-      <div class="page header-line">
-        <a class="signature" href="#top">Adithyan Prakash</a>
-        <nav aria-label="Main navigation">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="layout" id="top">
+      <header class="rail">
+        <a class="identity" href="#top" aria-label="Adithyan Prakash, home">
+          <span class="monogram" aria-hidden="true">AP</span>
+          <span><strong>Adithyan Prakash</strong><small>AI &amp; ML Engineer</small></span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="#top" aria-current="location">Overview</a>
           <a href="#work">Work</a>
           <a href="#repositories">Code</a>
           <a href="#about">About</a>
         </nav>
-        <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="page opening" aria-labelledby="opening-title">
-        <div class="opening-title">
-          <p class="label"><span class="signal" aria-hidden="true"></span> AI &amp; machine learning engineering</p>
-          <h1 id="opening-title">From signal<br>to system.</h1>
+        <div class="rail-bottom">
+          <p><span aria-hidden="true"></span> Bengaluru, India</p>
+          <a href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="opening-copy">
-          <p>I’m Adithyan. I build the software between a camera, a model, and the decision someone needs to make.</p>
-          <a class="text-action" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+      </header>
+
+      <main class="main" id="main">
+        <div class="topline">
+          <span>Engineering portfolio</span>
+          <a href="#contact" class="availability"><span aria-hidden="true"></span> Open to work</a>
         </div>
-        <figure class="opening-art">
-          <img src="./studio/optical-bench.webp" alt="An optical test bench with a camera lens and image sensor illuminated in cobalt blue" fetchpriority="high">
-          <figcaption>Machine vision · Optics and image capture</figcaption>
-        </figure>
-      </section>
 
-      <section class="page work section-space" id="work" aria-labelledby="work-title">
-        <header class="section-heading">
-          <h2 id="work-title">Selected work</h2>
-          <p>Four projects from vision, language, and data engineering. Select one to see how it works.</p>
-        </header>
+        <section class="feature" aria-labelledby="feature-title">
+          <img class="feature-art" src="./studio/vision-floor.webp" alt="" width="1942" height="809" fetchpriority="high">
+          <span class="feature-credit">Illustration</span>
+          <div class="feature-copy">
+            <p class="feature-context">Featured case study <span></span> SMAP Technologies</p>
+            <h1 id="feature-title">Computer vision<br>at scale.</h1>
+            <p>Building a video pipeline around 90+ live camera streams and leading the team that brought it together.</p>
+            <button type="button" class="button button-bright" id="open-feature" hidden>Explore the case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <dl class="feature-facts" aria-label="Case study highlights">
+          <div><dt>Concurrent camera feeds</dt><dd>90+</dd></div>
+          <div><dt>Engineers on the team I led</dt><dd>11</dd></div>
+          <div><dt>Vector retrieval</dt><dd>&lt;4 ms</dd></div>
+        </dl>
 
-        <div class="workbench">
-          <div class="case-list" id="case-list" aria-label="Choose a project"></div>
-          <article class="case-view" id="case-view" aria-labelledby="case-title">
-            <noscript><p>Explore the projects in the <a href="https://github.com/Adithyan1809?tab=repositories">GitHub repository directory</a>.</p></noscript>
-          </article>
-        </div>
-      </section>
-
-      <section class="archive section-space" id="repositories" aria-labelledby="repository-title">
-        <div class="page">
-          <header class="section-heading">
-            <h2 id="repository-title">Repository index</h2>
-            <p>Public code, experiments, and learning projects from my GitHub account.</p>
+        <section class="section" id="work" aria-labelledby="work-title">
+          <header class="section-header">
+            <div><p>Projects</p><h2 id="work-title">Selected systems</h2></div>
+            <a class="text-link" href="#repositories">Browse all code <span aria-hidden="true">↗</span></a>
           </header>
-          <div class="archive-controls">
-            <label for="repository-search">Find a repository</label>
-            <input type="search" id="repository-search" placeholder="Try ResearchPilot or forecasting" autocomplete="off">
-            <p id="repository-count" role="status"></p>
-          </div>
-          <ul class="archive-list" id="repository-list"></ul>
-          <noscript><p><a href="https://github.com/Adithyan1809?tab=repositories">See every public repository on GitHub</a></p></noscript>
-          <button type="button" class="text-action archive-more" id="repository-more" aria-controls="repository-list" aria-expanded="false" hidden></button>
-        </div>
-      </section>
+          <div class="cards" id="project-cards"></div>
+          <noscript><p><a href="https://github.com/Adithyan1809?tab=repositories">Explore the projects on GitHub</a></p></noscript>
+        </section>
 
-      <section class="page biography section-space" id="about" aria-labelledby="about-title">
-        <header class="section-heading">
-          <h2 id="about-title">The engineer</h2>
-          <p>Bengaluru, India</p>
-        </header>
-        <div class="bio-grid">
-          <p class="bio-lede">The work I like most starts where the model ends.</p>
-          <div class="bio-body">
-            <p>At SMAP Technologies, I was a technical lead intern on a team of 11 engineers. My work included asynchronous video ingestion for over 90 camera streams and building low-latency retrieval around vision models.</p>
-            <p>I study artificial intelligence and machine learning at Dayananda Sagar Academy of Technology and Management. I work across Python services, computer vision, retrieval systems, and the interfaces people use to inspect their results.</p>
+        <section class="section repo-section" id="repositories" aria-labelledby="repository-title">
+          <header class="section-header">
+            <div><p>Open source</p><h2 id="repository-title">Repository index</h2></div>
+            <a class="text-link" href="https://github.com/Adithyan1809?tab=repositories" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          </header>
+          <div class="repository-panel">
+            <div class="repository-toolbar">
+              <label class="search-label" for="repository-search"><span class="search-icon" aria-hidden="true"></span><input type="search" id="repository-search" placeholder="Search repositories" autocomplete="off" aria-label="Search repositories"></label>
+              <p id="repository-count" role="status"></p>
+            </div>
+            <ul class="repository-list" id="repository-list"></ul>
+            <noscript><p><a href="https://github.com/Adithyan1809?tab=repositories">See every public repository on GitHub</a></p></noscript>
+            <button type="button" class="repository-more" id="repository-more" aria-controls="repository-list" aria-expanded="false" hidden></button>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
 
-    <footer class="closing" id="contact">
-      <div class="page closing-inner">
-        <div>
-          <h2>Let’s build<br>something useful.</h2>
-          <a class="closing-email" href="mailto:adithyan18092005@gmail.com">adithyan18092005@gmail.com <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="closing-links">
-          <a href="https://github.com/Adithyan1809" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/adithyan-prakash/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-        </div>
+        <section class="section" id="about" aria-labelledby="about-title">
+          <header class="section-header">
+            <div><p>About</p><h2 id="about-title">Adithyan Prakash</h2></div>
+          </header>
+          <div class="about-grid">
+            <p class="about-statement">I work where models meet real constraints.</p>
+            <div class="about-text">
+              <p>My focus is computer vision, retrieval, and the backend systems that keep them running. At SMAP Technologies, I worked on asynchronous video ingestion and low-latency vector search as a technical lead intern.</p>
+              <p>I study artificial intelligence and machine learning at Dayananda Sagar Academy of Technology and Management in Bengaluru.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="contact" id="contact">
+          <div>
+            <p>Contact</p>
+            <h2>Let’s work together.</h2>
+            <a class="button button-bright" href="mailto:adithyan18092005@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/Adithyan1809" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/adithyan-prakash/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <dialog class="study-dialog" id="study-dialog" aria-labelledby="study-title">
+      <div class="dialog-frame">
+        <div class="dialog-bar"><span>Case study</span><form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="Close case study">×</button></form></div>
+        <div class="dialog-content" id="study-content"></div>
       </div>
-    </footer>
+    </dialog>
   </body>
 </html>
